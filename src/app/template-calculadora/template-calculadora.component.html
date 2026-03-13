@@ -1,0 +1,50 @@
+<div class="container">
+  <div class="form-box">
+
+    <h2>Calculadora</h2>
+    <p><strong>{{nomeCalculadora}}</strong></p>
+    <p>Versão: {{versao}}</p>
+    <p>Autor: {{autor}}</p>
+
+    <form #frm="ngForm">
+
+      <label for="numero1">Número 1</label>
+      <input type="number" [(ngModel)]="numero1" name="numero1" id="numero1"
+             [class.erro]="mensagem.includes('1')">
+
+      <label for="numero2">Número 2</label>
+      <input type="number" [(ngModel)]="numero2" name="numero2" id="numero2"
+             [class.erro]="mensagem.includes('2')">
+
+      <div class="botoes-operacoes">
+        <button type="button" class="operacao" (click)="somar()">+</button>
+        <button type="button" class="operacao" (click)="subtrair()">-</button>
+        <button type="button" class="operacao" (click)="multiplicar()">*</button>
+        <button type="button" class="operacao" (click)="dividir()">/</button>
+        <button type="button" class="acao" (click)="limpar()">C</button>
+      </div>
+
+    </form>
+
+    <p *ngIf="mensagem" class="mensagem">{{mensagem}}</p>
+
+    <div class="result-display" *ngIf="resultado !== null">
+      <p>
+        Resultado:
+        <span [style.color]="resultado! >= 0 ? 'green' : 'red'">
+          {{resultado}}
+        </span>
+      </p>
+    </div>
+
+    <div class="historico" *ngIf="historico.length > 0">
+      <h3>Histórico</h3>
+      <ul>
+        <li *ngFor="let item of historico">
+          {{item}}
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>

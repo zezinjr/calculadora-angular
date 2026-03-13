@@ -1,12 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CalculadoraComponent } from './template-calculadora/template-calculadora.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  standalone: true,
+  imports: [CalculadoraComponent],
+  template: `<app-calculadora></app-calculadora>`
 })
-export class AppComponent {
-  title = 'calculadora';
-}
+export class AppComponent {}
